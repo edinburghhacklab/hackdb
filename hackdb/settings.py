@@ -13,11 +13,13 @@ DEBUG = False
 ALLOWED_HOSTS = []
 
 try:
-    exec(open("settings_local.py").read())
+    with open("settings_local.py") as f:
+        exec(f.read())
 except FileNotFoundError:
     pass
 
 try:
-    exec(open("local_settings.py").read())
+    with open("local_settings.py") as f:
+        exec(f.read())
 except FileNotFoundError:
     pass
