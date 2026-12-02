@@ -5,6 +5,8 @@
 FROM python:3.15
 COPY --from=ghcr.io/astral-sh/uv:0.13.12 /uv /uvx /bin/
 
+ENV UV_PYTHON_DOWNLOADS=never
+
 COPY . /app
 WORKDIR /app
 RUN uv sync --locked
