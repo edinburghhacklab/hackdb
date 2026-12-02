@@ -12,9 +12,13 @@ ENV PATH="/app/.venv/bin:$PATH"
 
 ENV DJANGO_SETTINGS_MODULE=hackdb.settings_docker
 
+# Django 6.1+ "check" opens all databases, so provide a temporary database
+# directory for the build-time checks and remove it in the same layer.
 RUN useradd django \
+    && mkdir -p /data/database \
     && python manage.py check \
-    && python manage.py makemigrations
+    && python manage.py makemigrations \
+    && rm -rf /data/database
 
 COPY docker-entrypoint.sh /docker-entrypoint.sh
 
