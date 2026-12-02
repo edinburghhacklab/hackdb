@@ -2,8 +2,8 @@
 #
 # SPDX-License-Identifier: CC0-1.0
 
-FROM python:3.14
-COPY --from=ghcr.io/astral-sh/uv:0.12.21 /uv /uvx /bin/
+FROM python:3.15
+COPY --from=ghcr.io/astral-sh/uv:0.13.12 /uv /uvx /bin/
 
 COPY . /app
 WORKDIR /app
